@@ -1,0 +1,24 @@
+# Generated build output
+SteamWorkshopDownloader.exe
+Steam Workshop Downloader.exe
+dist/
+.build-temp/
+*.pdb
+*.tmp
+*.partial
+
+# Runtime logs and downloaded content
+*.log
+*.err.log
+steamcmd/
+parallel/
+Workshop_*/
+WorkshopItem_*/
+
+.integrity_*.json
+
+# Windows and editor files
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
