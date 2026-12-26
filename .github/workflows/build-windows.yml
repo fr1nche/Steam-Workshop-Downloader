@@ -1,0 +1,42 @@
+
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Windows executable
+        shell: powershell
+        run: |
+          ./BUILD_EXE.ps1
+          if (-not (Test-Path ".\Steam Workshop Downloader.exe")) {
+            throw "Build output was not created."
+          }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item ".\Steam Workshop Downloader.exe" ".\dist\Steam-Workshop-Downloader-Windows.exe" -Force
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Steam-Workshop-Downloader-Windows
+          path: dist/Steam-Workshop-Downloader-Windows.exe
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist/Steam-Workshop-Downloader-Windows.exe
